@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+.sign/
+
+# 签名私钥不上传，请按 README 自行生成
+sign/
+
+# 打包产物
+*.rpk
+*.zip
+
+# 预览渲染中间文件
+preview/*.html
+
+.DS_Store
+Thumbs.db

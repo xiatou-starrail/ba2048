@@ -1,0 +1,53 @@
+name: import-assets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-assets.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: 下载 v1.5.1 源码包
+        run: |
+          set -e
+          curl -fsSL -o /tmp/src.zip "https://aka.doubaocdn.com/s/vs8xljhRDO"
+          mkdir -p /tmp/x
+          unzip -oq /tmp/src.zip -d /tmp/x
+
+      - name: 拷贝源码与素材
+        run: |
+          set -e
+          cp -r /tmp/x/src /tmp/x/preview /tmp/x/design /tmp/x/tools .
+          cp /tmp/x/aiot.config.js /tmp/x/LICENSE .
+          rm -rf sign
+
+      - name: 提交
+        run: |
+          git config user.name "XiaTou"
+          git config user.email "xiatou-starrail@users.noreply.github.com"
+          git add -A
+          git commit -m "feat: 导入 v1.5.1 源码与全套素材" || echo "no changes"
+          git push origin HEAD:main
+
+      - name: 发布 Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          curl -fsSL -o /tmp/ba2048.rpk "https://aka.doubaocdn.com/s/VBIV3wNmpj"
+          printf '%s\n' \
+            "小米手环 10（212×520）快应用安装包，自签名，仅供侧载。" \
+            "" \
+            "- 修复：回退启动期设备自适应缩放，解决打开即重启" \
+            "- 关于页返回键常驻，滚动到底也能退出" \
+            "- 设置项排版对齐 B2048" > /tmp/notes.md
+          gh release create v1.5.1 --title "白子2048 v1.5.1" --notes-file /tmp/notes.md "/tmp/ba2048.rpk#白子2048_v1.5.1.rpk"

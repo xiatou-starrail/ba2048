@@ -1,0 +1,20 @@
+{
+  "name": "ba2048",
+  "version": "1.5.1",
+  "private": true,
+  "description": "蔚蓝档案·白子主题的 2048，小米手环 10 Vela JS 快应用",
+  "author": "XiaTou",
+  "license": "GPL-3.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiatou-starrail/ba2048.git"
+  },
+  "scripts": {
+    "start": "aiot start --watch",
+    "build": "aiot build",
+    "release": "aiot release"
+  },
+  "devDependencies": {
+    "aiot-toolkit": "^2.0.4"
+  }
+}
